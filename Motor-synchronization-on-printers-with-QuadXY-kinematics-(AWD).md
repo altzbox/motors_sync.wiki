@@ -1,4 +1,4 @@
-The script adjusts the position of the shaft on the X1 motor and uses an accelerometer to measure "impacts" when X motor activated.
+The script adjusts the position of the shaft on the X1/Y1 motor and uses an accelerometer to measure "impacts" when X/Y motor activated.
 
 1. Installing the script on a host with Klipper:  
 Create a directory:  
