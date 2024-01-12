@@ -1,7 +1,7 @@
 The script adjusts the position of the shaft on the X1 motor and uses an accelerometer to measure "impacts" when X motor activated.
 
 1. Installing the script on a host with Klipper:  
-Create a directory:
+Create a directory:  
 `mkdir scripts`  
 Copy the script files [motors_sync.py](https://github.com/altzbox/motors_sync/blob/main/motors_sync.py) and [motors_sync.sh](https://github.com/altzbox/motors_sync/blob/main/motors_sync.sh) into this directory.  
 Go to the scripts directory:    
@@ -16,7 +16,7 @@ Install the necessary libraries:
 To run the script from Klipper, you need the G-Code Shell Command Extension, which is installed through KIAUH in the Advanced section.  
 Copy the file [motors_sync.cfg](https://github.com/altzbox/motors_sync/blob/main/motors_sync.cfg) to the directory with printer.cfg.  
 Add the following line to printer.cfg:  
-[include motors_sync.cfg]`
+`[include motors_sync.cfg]`
 
 3. Connect the accelerometer like resonance measurement for input shaper.  
 
