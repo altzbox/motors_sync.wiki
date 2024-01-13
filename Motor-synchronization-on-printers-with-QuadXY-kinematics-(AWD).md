@@ -27,6 +27,6 @@ Notes:
 
 * Synchronization accuracy - 1/16 step.  
 * The more desynchronized the motors are, the longer the synchronization takes. In the worst case I spent 4 minutes.
-* Macros can be put in the beginning of the print start macro, so synchronization will be done while bed is heated up.  
+* Macros can be put in the beginning of the print start macro, so synchronization will be done while bed is heated up.** (Untested) ** 
 * To reduce the time, it is possible to specify HOLD_CURRENT, increase the timeout, in the print end macro, do not disable all motors with the M84 command, but disable only the Z motors `SET_STEPPER_ENABLE STEPPER=stepper_z ENABLE=0` and the extruder `SET_STEPPER_ENABLE STEPPER=extruder ENABLE=0`, so that at the idle time, the position of the shafts don't change. In this case, re-sync will not be necessary when you start the next print.
 * Before turning off the printer, it is recommended to park the print head in the center of the bed. For this, there is a macro MOVE_TO_CENTER.
