@@ -29,9 +29,25 @@
 Примечания.   
 * Синхронизация происходит с точностью 1/16 шага.
 * Чем сильнее рассинхронизированы моторы, тем дольше длится синхронизация. В худшем случае я тратил 4 минуты.  
-* Для сокращения времени возможно указать HOLD_CURRENT, увеличть таймаут, а в макросе окончания печати не отключать все моторы командой M84, а отключить только моторы Z `SET_STEPPER_ENABLE STEPPER=stepper_z ENABLE=0` и экструдера `SET_STEPPER_ENABLE STEPPER=extruder ENABLE=0`, чтобы в моменты простоя положение валов не изменялось. В этом случае повторная синхронизация при начале следующей печати не понадобится.
-* Перед отключением принтера рекомендую парковать печатную голову в центре стола. Для этого есть макрос MOVE_TO_CENTER.
+* Макрос возможно запустить в начале печати во время нагрева стола. Для этого нужно изменить макрос паузы.   
+`[gcode_macro PAUSE]`  
+`rename_existing: BASE_PAUSE`  
+`gcode:`  
+    `# Parameters`  
+    `{% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+    `{% if sync_motors == 1 %}`  
+        `SET_IDLE_TIMEOUT TIMEOUT=43200`  
+        `BASE_PAUSE`  
+        `MOTORS_SYNC`  
+    `{% else %}`  
+        `Ваш gcode паузы`  
+    `{% endif %}`  
 
-
-
-
+А в начале макроса начала печати указать:   
+`M140 S[bed_temperature_initial_layer_single] ;set bed temp`  
+`SET_FAN_SPEED FAN=RSCS SPEED=0.2`  
+`G28`  
+`PAUSE SYNC_MOTORS=1`  
+`G28`  
+`M190 S[bed_temperature_initial_layer_single] ; wait for bed temp to stabilize`  
+Не включайте нагрев хотенда во время синхронизации. В моем случае при включении нагрева хотенда, уровень шумов акселерометра увеличивался.
