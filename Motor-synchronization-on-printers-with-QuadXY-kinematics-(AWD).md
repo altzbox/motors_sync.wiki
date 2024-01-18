@@ -32,15 +32,14 @@ Notes:
 `[gcode_macro PAUSE]`  
 `rename_existing: BASE_PAUSE`  
 `gcode:`  
-     `#Parameters`  
-     `{% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
-     `{% if sync_motors == 1 %}`  
-         `BASE_PAUSE`  
-         `MOTORS_SYNC`  
-     `{% else %}`  
-         `BASE_PAUSE`
-         `Your pause gcode`  
-     `{% endif %}`  
+    `    {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+    `    {% if sync_motors == 1 %}`   
+    `        BASE_PAUSE`  
+    `        MOTORS_SYNC`  
+    `    {% else %}   `  
+    `        Ваш gcode паузы  `  
+    `        BASE_PAUSE  `  
+    `    {% endif %}`   
 And at the beginning of the print start macro, set:  
 `M140 S[bed_temperature_initial_layer_single] ;set bed temp`  
 `G28`  
