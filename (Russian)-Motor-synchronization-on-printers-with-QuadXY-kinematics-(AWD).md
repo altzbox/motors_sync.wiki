@@ -33,19 +33,17 @@
 `[gcode_macro PAUSE]`  
 `rename_existing: BASE_PAUSE`  
 `gcode:`  
-    `# Parameters`  
-    `{% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
-    `{% if sync_motors == 1 %}`  
-        `SET_IDLE_TIMEOUT TIMEOUT=43200`  
-        `BASE_PAUSE`  
-        `MOTORS_SYNC`  
-    `{% else %}`  
-        `Ваш gcode паузы`  
-    `{% endif %}`  
+    `    {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+    `    {% if sync_motors == 1 %}`   
+    `        BASE_PAUSE`  
+    `        MOTORS_SYNC`  
+    `    {% else %}   `  
+    `        Ваш gcode паузы  `  
+    `        BASE_PAUSE  `  
+    `    {% endif %}`   
 
 А в начале макроса начала печати указать:   
 `M140 S[bed_temperature_initial_layer_single] ;set bed temp`  
-`SET_FAN_SPEED FAN=RSCS SPEED=0.2`  
 `G28`  
 `PAUSE SYNC_MOTORS=1`  
 `G28`  
