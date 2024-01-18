@@ -28,5 +28,23 @@ Notes:
 
 * Synchronization accuracy - 1/16 step.  
 * The more desynchronized the motors are, the longer the synchronization takes. In the worst case I spent 4 minutes.
-* To reduce the time, it is possible to specify HOLD_CURRENT, increase the timeout, in the print end macro, do not disable all motors with the M84 command, but disable only the Z motors `SET_STEPPER_ENABLE STEPPER=stepper_z ENABLE=0` and the extruder `SET_STEPPER_ENABLE STEPPER=extruder ENABLE=0`, so that at the idle time, the position of the shafts don't change. In this case, re-sync will not be necessary when you start the next print.
-* Before turning off the printer, it is recommended to park the print head in the center of the bed. For this, there is a macro MOVE_TO_CENTER.
+* It is possible to run the macro at the beginning of printing while the bed is heating up. To do this you need to change the pause macro. Example:  
+`[gcode_macro PAUSE]`  
+`rename_existing: BASE_PAUSE`  
+`gcode:`  
+     `#Parameters`  
+     `{% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+     `{% if sync_motors == 1 %}`  
+         `BASE_PAUSE`  
+         `MOTORS_SYNC`  
+     `{% else %}`  
+         `BASE_PAUSE`
+         `Your pause gcode`  
+     `{% endif %}`  
+And at the beginning of the print start macro, set:  
+`M140 S[bed_temperature_initial_layer_single] ;set bed temp`  
+`G28`  
+`PAUSE SYNC_MOTORS=1`  
+`G28`  
+`M190 S[bed_temperature_initial_layer_single] ; wait for bed temp to stabilize`  
+Do not turn on the hotend heating during synchronization. In my case, when the hotend heating was turned on, the accelerometer noise level increased.
