@@ -37,7 +37,7 @@ Notes:
     `        BASE_PAUSE`  
     `        MOTORS_SYNC`  
     `    {% else %}   `  
-    `        Ваш gcode паузы  `  
+    `        Your pause gcode  `  
     `        BASE_PAUSE  `  
     `    {% endif %}`   
 And at the beginning of the print start macro, set:  
