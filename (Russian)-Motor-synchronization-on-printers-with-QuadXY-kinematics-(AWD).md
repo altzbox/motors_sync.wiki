@@ -6,7 +6,6 @@
 `mkdir scripts`  
 Копируем в нее файлы скрипта [motors_sync.py](https://github.com/altzbox/motors_sync/blob/main/motors_sync.py) и [motors_sync.sh](https://github.com/altzbox/motors_sync/blob/main/motors_sync.sh)   
 В файле motors_sync.py в 8 строке `return np.sqrt(accel_x**2 + accel_y**2 + accel_z**2)` необходимо исключить ось акселерометра перпендикулярную земле, чтобы уменьшить уровень шумов акселерометра. Например, если перпендикулярна земле ось Z акселерометра, то строка должна выглядеть так `return np.sqrt(accel_x**2 + accel_y**2)`.   
-В строке 10 укажите приблизительную магнитуду при синхронизированных ремнях. Это позволит ускорить процесс. 
 
 Переходим в директорию scripts  
 `cd scripts`  
