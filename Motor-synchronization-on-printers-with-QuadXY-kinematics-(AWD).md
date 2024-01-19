@@ -5,7 +5,6 @@ Create a directory:
 `mkdir scripts`  
 Copy the script files [motors_sync.py](https://github.com/altzbox/motors_sync/blob/main/motors_sync.py) and [motors_sync.sh](https://github.com/altzbox/motors_sync/blob/main/motors_sync.sh) into this directory.  
 In the motors_sync.py file in line 8 `return np.sqrt(accel_x**2 + accel_y**2 + accel_z**2)` it is necessary to exclude the accelerometer axis perpendicular to the ground in order to reduce the accelerometer noise level. For example, if the Z axis of the accelerometer is perpendicular to the ground, then the line should look like this `return np.sqrt(accel_x**2 + accel_y**2)`.  
-On line 10, enter the approximate magnitude with synchronized belts. This will speed up the process.  
  
 Go to the scripts directory:    
 `cd scripts`  
