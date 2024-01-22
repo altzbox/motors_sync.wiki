@@ -13,7 +13,7 @@
 `chmod +x motors_sync.py`  
 `chmod +x motors_sync.sh`  
 Устанавливаем необходимые библиотеки  
-`pip install subprocess os pandas numpy time`  
+`pip install pandas numpy`  
 
 2. Установка макроса в Клиппер.   
 Для запуска скрипта из Клиппера необходим G-Code Shell Command Extension который устанавливается через KIAUH из раздела Advanced.   
