@@ -29,6 +29,7 @@ Notes:
 
 * Synchronization accuracy - 1/16 step.  
 * The more desynchronized the motors are, the longer the synchronization takes. In the worst case I spent 4 minutes.
+* It is possible to speed up the process by reducing the number of iterations, but first I need feedback from users.  
 * It is possible to run the macro at the beginning of printing while the bed is heating up. To do this you need to change the pause macro. Example:  
 `[gcode_macro PAUSE]`  
 `rename_existing: BASE_PAUSE`  
