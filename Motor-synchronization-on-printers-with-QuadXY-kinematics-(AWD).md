@@ -34,18 +34,35 @@ Notes:
 `[gcode_macro PAUSE]`  
 `rename_existing: BASE_PAUSE`  
 `gcode:`  
-    `    {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
-    `    {% if sync_motors == 1 %}`   
-    `        BASE_PAUSE`  
-    `        MOTORS_SYNC`  
-    `    {% else %}   `  
-    `        Your pause gcode  `  
-    `        BASE_PAUSE  `  
-    `    {% endif %}`   
+`  {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+`  SET_IDLE_TIMEOUT TIMEOUT=43200`  
+`  {% if sync_motors == 1 %}`  
+`    G1 X10 Y10 Z10 F16500`  
+`    SAVE_GCODE_STATE NAME=PAUSESYNC`  
+`    BASE_PAUSE`  
+`    MOTORS_SYNC`  
+`  {% else %}`  
+`    _Your pause macro_`  
+`  {% endif %}`  
+
+`[gcode_macro RESUME]`  
+`rename_existing: BASE_RESUME`  
+`gcode:`  
+`    {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+`    SET_IDLE_TIMEOUT TIMEOUT={printer.configfile.settings.idle_timeout.timeout}`  
+`    {% if sync_motors == 1 %} `  
+`      RESTORE_GCODE_STATE NAME=PAUSESYNC MOVE=1 MOVE_SPEED=275`  
+`      BASE_RESUME`  
+`    {% else %}`  
+`      _Your resume macro_`  
+`    {% endif %}`  
+
 And at the beginning of the print start macro, set:  
 `M140 S[bed_temperature_initial_layer_single] ;set bed temp`  
 `G28`  
 `PAUSE SYNC_MOTORS=1`  
 `G28`  
 `M190 S[bed_temperature_initial_layer_single] ; wait for bed temp to stabilize`  
-Do not turn on the hotend heating during synchronization. In my case, when the hotend heating was turned on, the accelerometer noise level increased.
+
+[Here](https://github.com/altzbox/motors_sync/blob/main/pause_resume.cfg) is my macros.  
+* Do not turn on the hotend heating during synchronization. In my case, when the hotend heating was turned on, the accelerometer noise level increased.
