@@ -30,18 +30,32 @@
 * Синхронизация происходит с точностью 1/16 шага.
 * Чем сильнее рассинхронизированы моторы, тем дольше длится синхронизация. В худшем случае я тратил 4 минуты.  
 * Есть возможность ускорить процесс уменьшив количество итераций, но мне для начала нужен фидбек от пользователей.  
-* Макрос возможно запустить в начале печати во время нагрева стола. Для этого нужно изменить макрос паузы.   
+* Макрос возможно запустить в начале печати во время нагрева стола. Для этого нужно изменить макрос паузы и возобновления.  
 `[gcode_macro PAUSE]`  
 `rename_existing: BASE_PAUSE`  
 `gcode:`  
-    `    {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
-    `    {% if sync_motors == 1 %}`   
-    `        BASE_PAUSE`  
-    `        MOTORS_SYNC`  
-    `    {% else %}   `  
-    `        Ваш gcode паузы  `  
-    `        BASE_PAUSE  `  
-    `    {% endif %}`   
+`  {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+`  SET_IDLE_TIMEOUT TIMEOUT=43200`  
+`  {% if sync_motors == 1 %}`  
+`    G1 X10 Y10 Z10 F16500`  
+`    SAVE_GCODE_STATE NAME=PAUSESYNC`  
+`    BASE_PAUSE`  
+`    MOTORS_SYNC`  
+`  {% else %}`  
+`    _Ваш макрос паузы_`  
+`  {% endif %}`  
+
+`[gcode_macro RESUME]`  
+`rename_existing: BASE_RESUME`  
+`gcode:`  
+`    {% set sync_motors = params.SYNC_MOTORS|default(0)|int %}`  
+`    SET_IDLE_TIMEOUT TIMEOUT={printer.configfile.settings.idle_timeout.timeout}`  
+`    {% if sync_motors == 1 %} `  
+`      RESTORE_GCODE_STATE NAME=PAUSESYNC MOVE=1 MOVE_SPEED=275`  
+`      BASE_RESUME`  
+`    {% else %}`  
+`      _Ваш макрос возобновления_`  
+`    {% endif %}`  
 
 А в начале макроса начала печати указать:   
 `M140 S[bed_temperature_initial_layer_single] ;set bed temp`  
@@ -49,4 +63,6 @@
 `PAUSE SYNC_MOTORS=1`  
 `G28`  
 `M190 S[bed_temperature_initial_layer_single] ; wait for bed temp to stabilize`  
-Не включайте нагрев хотенда во время синхронизации. В моем случае при включении нагрева хотенда, уровень шумов акселерометра увеличивался.
+
+Мои макросы [здесь](https://github.com/altzbox/motors_sync/blob/main/pause_resume.cfg).
+* Не включайте нагрев хотенда во время синхронизации. В моем случае работающий вентилятор добавляет шума на акселерометр.
