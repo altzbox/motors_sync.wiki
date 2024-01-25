@@ -12,7 +12,7 @@ Grant execution permissions:
 `chmod +x motors_sync.py`  
 `chmod +x motors_sync.sh`  
 Install the necessary libraries:  
-`pip install pandas numpy`
+`sudo apt install python3-pandas python3-numpy`
 
 2. Install the macro in Klipper.  
 To run the script from Klipper, you need the G-Code Shell Command Extension, which is installed through KIAUH in the Advanced section.  
