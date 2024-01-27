@@ -13,7 +13,8 @@
 `chmod +x motors_sync.py`  
 `chmod +x motors_sync.sh`  
 Устанавливаем необходимые библиотеки  
-`sudo apt install python3-pandas python3-numpy`  
+`sudo apt update`  
+`sudo apt install python3-scipy python3-pandas python3-numpy` 
 
 2. Установка макроса в Клиппер.   
 Для запуска скрипта из Клиппера необходим G-Code Shell Command Extension который устанавливается через KIAUH из раздела Advanced.   
