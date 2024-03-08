@@ -21,7 +21,7 @@ Copy the file [motors_sync.cfg](https://github.com/altzbox/motors_sync/blob/main
 Add the following line to printer.cfg:  
 `[include motors_sync.cfg]`
 
-3. Connect the accelerometer to the print head.  
+3. 3. Mount the accelerometer on the print head. It is assumed that synchronization will be carried out before the start of each print.
 
 4. Motor synchronization:  
 Run the MOTORS_SYNC macro and wait for the process to complete.
@@ -65,5 +65,5 @@ And at the beginning of the print start macro, set:
 `G28`  
 `M190 S[bed_temperature_initial_layer_single] ; wait for bed temp to stabilize`  
 
-[Here](https://github.com/altzbox/motors_sync/blob/main/pause_resume.cfg) is my macros.  
+[Here](https://github.com/altzbox/motors_sync/blob/main/pause_resume.cfg) is my pause and resume macros.  
 * Do not turn on the hotend heating during synchronization. In my case, when the hotend heating was turned on, the accelerometer noise level increased.
