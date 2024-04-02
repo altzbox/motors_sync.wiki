@@ -19,9 +19,11 @@ Install the necessary libraries:
 To run the script from Klipper, you need the G-Code Shell Command Extension, which is installed through KIAUH in the Advanced section.  
 Copy the file [motors_sync.cfg](https://github.com/altzbox/motors_sync/blob/main/motors_sync.cfg) to the directory with printer.cfg.  
 Add the following line to printer.cfg:  
-`[include motors_sync.cfg]`
+`[include motors_sync.cfg]`  
+Pay attention to the paths in .sh script and .cfg macros. Yours may be different.  
+If the macro does not run, then running "sh /home/klipper/scripts/motors_sync.sh" from the host console will help fix the problem.
 
-3. 3. Mount the accelerometer on the print head. It is assumed that synchronization will be carried out before the start of each print.
+3. Mount the accelerometer on the print head. It is assumed that synchronization will be carried out before the start of each print.
 
 4. Motor synchronization:  
 Run the MOTORS_SYNC macro and wait for the process to complete.
