@@ -68,4 +68,4 @@ And at the beginning of the print start macro, set:
 `M190 S[bed_temperature_initial_layer_single] ; wait for bed temp to stabilize`  
 
 [Here](https://github.com/altzbox/motors_sync/blob/main/pause_resume.cfg) is my pause and resume macros.  
-* Do not turn on the hotend heating during synchronization. In my case, when the hotend heating was turned on, the accelerometer noise level increased.
+* Do not turn on the hotend heating during synchronization. In my case, when the hotend heating was turned on, the accelerometer noise level increased. Vibrations in the electronics compartment (power supply fans, etc.) can also affect the accelerometer. 
