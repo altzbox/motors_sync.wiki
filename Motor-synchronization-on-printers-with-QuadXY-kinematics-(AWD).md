@@ -18,8 +18,17 @@ Install the necessary libraries:
 2. Install the macro in Klipper.  
 To run the script from Klipper, you need the G-Code Shell Command Extension, which is installed through KIAUH in the Advanced section.  
 Copy the file [motors_sync.cfg](https://github.com/altzbox/motors_sync/blob/main/motors_sync.cfg) to the directory with printer.cfg.  
-Add the following line to printer.cfg:  
-`[include motors_sync.cfg]`  
+Add the following lines to printer.cfg:   
+
+`[include motors_sync.cfg]`
+
+`[force_move]`  
+`enable_force_move: True`
+
+`[respond]`  
+`default_type: echo`  
+`default_prefix:`
+
 Pay attention to the paths in motors_sync.sh and motors_sync.cfg. Yours may be different.  
 If the macro does not run, then running "sh /home/klipper/scripts/motors_sync.sh" from the host console will help to detect the problem.
 
