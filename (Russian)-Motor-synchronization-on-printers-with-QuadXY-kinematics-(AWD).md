@@ -18,9 +18,18 @@
 
 2. Установка макроса в Клиппер.   
 Для запуска скрипта из Клиппера необходим G-Code Shell Command Extension который устанавливается через KIAUH из раздела Advanced.   
-Копируем файл [motors_sync.cfg](https://github.com/altzbox/motors_sync/blob/main/motors_sync.cfg) в директорию с printer.cfg
-Прописываем файл в printer.cfg  
-`[include motors_sync.cfg]`  
+Копируем файл [motors_sync.cfg](https://github.com/altzbox/motors_sync/blob/main/motors_sync.cfg) в директорию с printer.cfg  
+Прописываем в printer.cfg:  
+
+`[include motors_sync.cfg]`
+
+`[force_move]`  
+`enable_force_move: True`
+
+`[respond]`  
+`default_type: echo`  
+`default_prefix:`  
+
 Обратите внимание на пути в motors_sync.sh и motors_sync.cfg. У вас они могут быть другие.  
 Если макрос не запускается, то запуск "sh /home/klipper/scripts/motors_sync.sh" из консоли хоста поможет установить проблему.
 
