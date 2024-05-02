@@ -1,3 +1,7 @@
+# The project also moved to a real programmer :).
+https://github.com/MRX8024/motors-sync
+______________________________________
+
 The script adjusts the position of the shaft on the X1/Y1 motor and uses an accelerometer to measure "impacts" when X/Y motor activated.
 
 1. Installing the script on a host with Klipper:  
